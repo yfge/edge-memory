@@ -1,0 +1,49 @@
+name: Repo Harness
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "README.md"
+      - ".github/workflows/repo-harness.yml"
+      - "concepts.fixed.json"
+      - "docs/**"
+      - "scripts/**"
+      - "memory_neo4j.py"
+      - "requirements.txt"
+      - "docker-compose.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "AGENTS.md"
+      - "README.md"
+      - ".github/workflows/repo-harness.yml"
+      - "concepts.fixed.json"
+      - "docs/**"
+      - "scripts/**"
+      - "memory_neo4j.py"
+      - "requirements.txt"
+      - "docker-compose.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repo-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Run repo harness validation
+        run: |
+          python3 scripts/check_repo_harness.py \
+            --report-json artifacts/repo-harness.json \
+            --junit-out artifacts/repo-harness.xml
