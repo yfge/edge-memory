@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "source": "chatgpt-share-6a3c172f-a000-83ea-902b-73940b9492e9",
+  "scope": "graph-memory-architecture-only",
+  "notes": "Fixed finite architecture concepts. Personal examples from the shared conversation are intentionally excluded.",
+  "concepts": [
+    {
+      "id": "concept_anchored_memory",
+      "name": "概念锚定记忆",
+      "description": "以固定有限概念节点作为语义坐标，动态记忆边承载真实会话记忆的长期记忆模型。",
+      "parent_id": "",
+      "idf_weight": 1.15,
+      "aliases": ["有限概念节点 + 动态记忆超边", "Concept-anchored episodic hypergraph memory"],
+      "keywords": ["Agent 长期记忆", "固定概念节点", "动态记忆边", "动态记忆超边", "语义坐标", "ConceptNode", "MemoryEdge"]
+    },
+    {
+      "id": "semantic_coordinate",
+      "name": "语义坐标",
+      "description": "ConceptNode 不是知识本身，而是稳定、有限的语义定位点，用于把 query 和 episode 映射到概念分布。",
+      "parent_id": "concept_anchored_memory",
+      "idf_weight": 1.05,
+      "aliases": ["固定节点", "概念点", "节点分布"],
+      "keywords": ["ConceptNode", "概念节点", "固定有限", "top-k ConceptNodes", "embedding 映射", "语义定位"]
+    },
+    {
+      "id": "episodic_hyperedge",
+      "name": "记忆超边",
+      "description": "MemoryEdge 是动态增长的一次记忆事件或 episode，连接多个概念节点，并保存记忆载荷。",
+      "parent_id": "concept_anchored_memory",
+      "idf_weight": 1.15,
+      "aliases": ["MemoryHyperedge", "记忆边", "动态边"],
+      "keywords": ["MemoryEdge", "超边", "episode", "raw_text", "summary", "created_at", "source", "confidence", "importance"]
+    },
+    {
+      "id": "edge_concept_incidence",
+      "name": "边概念连接",
+      "description": "EdgeConceptLink 表示一条记忆边与多个概念节点的连接关系，并保存权重和角色。",
+      "parent_id": "episodic_hyperedge",
+      "idf_weight": 1.1,
+      "aliases": ["EdgeConceptLink", "EdgeConceptIncidence", "LINKS_TO"],
+      "keywords": ["edge_id", "concept_id", "weight", "role", "primary", "supporting", "TOUCHES", "LINKS_TO"]
+    },
+    {
+      "id": "convergence_retrieval",
+      "name": "多节点汇合检索",
+      "description": "query 激活多个概念节点后，沿节点反查记忆边；多个节点命中同一条边时提高该边相关性。",
+      "parent_id": "concept_anchored_memory",
+      "idf_weight": 1.2,
+      "aliases": ["汇合", "多源激活", "收敛检索"],
+      "keywords": ["多概念共同指认", "共同命中", "matched_node_count", "coverage_bonus", "convergence", "top edges"]
+    },
+    {
+      "id": "bounded_graph_expansion",
+      "name": "有限图扩散",
+      "description": "检索可以从概念节点扩散到记忆边，再少量二跳联想，但必须限制深度避免跑偏。",
+      "parent_id": "convergence_retrieval",
+      "idf_weight": 1.05,
+      "aliases": ["深度控制", "有限扩散"],
+      "keywords": ["Depth 0", "Depth 1", "Depth 2", "三跳", "不要无限扩散", "跑偏"]
+    },
+    {
+      "id": "node_idf_weighting",
+      "name": "节点区分度降权",
+      "description": "高频泛化概念节点需要降低权重，稀有且有区分度的节点提高检索贡献。",
+      "parent_id": "convergence_retrieval",
+      "idf_weight": 1.1,
+      "aliases": ["IDF 权重", "高频节点降权"],
+      "keywords": ["idf_weight", "停用词", "高频节点", "区分度", "稀有节点", "降权"]
+    },
+    {
+      "id": "mention_indexing",
+      "name": "实体提及索引",
+      "description": "人名、项目名、文件名、技术名等具体实体不进入固定概念节点，而作为 MentionIndex 关联到记忆边。",
+      "parent_id": "concept_anchored_memory",
+      "idf_weight": 1.1,
+      "aliases": ["MentionIndex", "关键词实体检索"],
+      "keywords": ["surface_text", "normalized_text", "entity_type", "项目名", "文件名", "技术名", "实体提及"]
+    },
+    {
+      "id": "edge_embedding_rerank",
+      "name": "记忆边向量重排",
+      "description": "除概念节点反查外，可用记忆边 embedding 做候选补充和重排，但不让 embedding 直接替代概念汇合。",
+      "parent_id": "convergence_retrieval",
+      "idf_weight": 1.05,
+      "aliases": ["edge embedding", "向量重排"],
+      "keywords": ["edge embedding 相似度", "embedding similarity", "candidate edges", "rerank", "向量库"]
+    },
+    {
+      "id": "evidence_payload",
+      "name": "原始证据载荷",
+      "description": "记忆边必须能回读原始文本、摘要、来源、时间和置信度，用于可解释回答。",
+      "parent_id": "episodic_hyperedge",
+      "idf_weight": 1.0,
+      "aliases": ["payload", "原始记忆"],
+      "keywords": ["回读", "raw_text", "source", "timestamp", "confidence", "原文", "摘要", "证据"]
+    },
+    {
+      "id": "memory_evolution",
+      "name": "记忆演化覆盖",
+      "description": "新记忆可以覆盖旧记忆，通过 supersedes_edge_id 表达记忆更新、过期和替代关系。",
+      "parent_id": "episodic_hyperedge",
+      "idf_weight": 1.05,
+      "aliases": ["覆盖旧边", "superseded"],
+      "keywords": ["supersedes_edge_id", "valid_from", "valid_to", "expired", "更新", "覆盖", "演化"]
+    },
+    {
+      "id": "neo4j_hyperedge_modeling",
+      "name": "Neo4j 超边模拟",
+      "description": "在 Neo4j property graph 中用 MemoryEdge 节点模拟概念上的多元记忆边。",
+      "parent_id": "episodic_hyperedge",
+      "idf_weight": 1.15,
+      "aliases": ["property graph", "TOUCHES", "LINKS_TO"],
+      "keywords": ["Neo4j", "MemoryEdge 节点", "property graph", "多元边", "超边模拟"]
+    }
+  ]
+}
