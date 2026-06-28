@@ -1,8 +1,8 @@
-# edege-memory
+# edge-memory
 
 [English](README.md) | 中文
 
-`edege-memory` 是一个 Agent 长期记忆研究原型。Neo4j 是存储后端，不是贡献本身。项目假设是：
+`edge-memory` 是一个 Agent 长期记忆研究原型。Neo4j 是存储后端，不是贡献本身。项目假设是：
 
 > 长期 Agent 记忆可以使用固定、有限、有来源的概念目录作为语义锚点，
 > 把用户/Agent 的真实经验存为动态增长的情景记忆超边；检索时按多锚点
@@ -11,6 +11,27 @@
 这个设计不是否定实体图谱。它否定的是把实体节点作为主记忆结构无限膨胀。
 人名、项目名、文件名、工具名和公司名仍然重要，但它们进入 `MentionIndex` /
 实体提及索引，而不是进入固定 `ConceptNode`。
+
+定位：Edge Memory 不是用固定概念图替代记忆检索，而是测试固定语义目录能否作为
+长期记忆的解释层和重排层；主召回应交给动态实体、事件、时间和词面索引。
+
+## 架构
+
+```mermaid
+flowchart TD
+    Q["User Query"] --> R1["BM25 / Token Recall"]
+    Q --> R2["EntityMention Recall"]
+    Q --> R3["TimeIndex Recall"]
+    Q --> R4["EventIndex Recall"]
+    R1 --> C["Candidate MemoryEdges"]
+    R2 --> C
+    R3 --> C
+    R4 --> C
+    C --> A["Fixed Concept Anchors"]
+    A --> S["Convergence Rerank + Explanation"]
+    S --> E["Evidence Pack"]
+    E --> L["LLM Reader / Answer"]
+```
 
 ## 项目思路
 
@@ -87,13 +108,13 @@ LongMemEval/LoCoMo 公开榜单结论。见 `docs/research_report.md`。
 .venv/bin/python scripts/public_benchmark_adapter.py \
   --benchmark locomo \
   --data-path tests/fixtures/locomo_public_mini.json \
-  --output-json /tmp/edege-locomo-public-fixture.json
+  --output-json /tmp/edge-locomo-public-fixture.json
 
 .venv/bin/python scripts/public_benchmark_adapter.py \
   --benchmark lme-v2 \
   --data-root tests/fixtures/lme_v2_public_mini \
   --tier small \
-  --output-json /tmp/edege-lme-v2-public-fixture.json
+  --output-json /tmp/edge-lme-v2-public-fixture.json
 ```
 
 这些命令会把 fixture episodes 写入 Neo4j，并输出 evidence recall@1、

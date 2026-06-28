@@ -210,7 +210,7 @@
         {
           "source": "eval-retrieve-primary",
           "importance": 0.9,
-          "text": "用户决定在 edege-memory 项目中使用 Neo4j 做 Agent 长期记忆原型。目标 MemoryEdge 同时锚定 Episodic Memory、Semantic Memory、Instance 和 Evidence：具体实体进入 MentionIndex，固定概念节点只作为来源化语义坐标。"
+          "text": "用户决定在 edge-memory 项目中使用 Neo4j 做 Agent 长期记忆原型。目标 MemoryEdge 同时锚定 Episodic Memory、Semantic Memory、Instance 和 Evidence：具体实体进入 MentionIndex，固定概念节点只作为来源化语义坐标。"
         },
         {
           "source": "eval-retrieve-readme",

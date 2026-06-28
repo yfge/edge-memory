@@ -1,4 +1,4 @@
-# edege-memory Agent Guide
+# edge-memory Agent Guide
 
 This file is the first-read entrypoint for agents working in this repository.
 Keep durable rules here and route detail to versioned docs.

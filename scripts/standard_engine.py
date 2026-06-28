@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository standard catalog for edege-memory harness checks."""
+"""Repository standard catalog for edge-memory harness checks."""
 
 from __future__ import annotations
 

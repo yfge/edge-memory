@@ -120,19 +120,19 @@ Run:
 
 ```bash
 docker compose up -d
-.venv/bin/python scripts/evaluate_memory.py --suite paper > /tmp/edege-memory-paper-eval.json
+.venv/bin/python scripts/evaluate_memory.py --suite paper > /tmp/edge-memory-paper-eval.json
 .venv/bin/python scripts/public_benchmark_adapter.py \
   --benchmark locomo \
   --data-path tests/fixtures/locomo_public_mini.json \
-  --output-json /tmp/edege-locomo-public-fixture.json
+  --output-json /tmp/edge-locomo-public-fixture.json
 .venv/bin/python scripts/public_benchmark_adapter.py \
   --benchmark lme-v2 \
   --data-root tests/fixtures/lme_v2_public_mini \
   --tier small \
-  --output-json /tmp/edege-lme-v2-public-fixture.json
+  --output-json /tmp/edge-lme-v2-public-fixture.json
 python3 - <<'PY'
 import json
-p = json.load(open('/tmp/edege-memory-paper-eval.json'))
+p = json.load(open('/tmp/edge-memory-paper-eval.json'))
 print(p['status'], p['research_context']['overall_judgement'])
 for step in p['steps']:
     print(step['step'], step['verified'])

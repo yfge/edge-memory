@@ -67,7 +67,7 @@ class Neo4jMemoryIntegrationTests(unittest.TestCase):
 
     def test_ingest_creates_edge_links_and_mentions_in_neo4j(self) -> None:
         edge_ids = self.db.ingest_memory(
-            "用户要求在 edege-memory 项目里用 Neo4j 实现 Agent 长期记忆原型，"
+            "用户要求在 edge-memory 项目里用 Neo4j 实现 Agent 长期记忆原型，"
             "硬性约束是固定概念节点有限，具体实体进入 MentionIndex，参考 docs/schema.md。",
             source="test-ingest",
         )
@@ -113,7 +113,7 @@ class Neo4jMemoryIntegrationTests(unittest.TestCase):
 
     def test_retrieve_returns_multi_concept_convergence_from_neo4j(self) -> None:
         self.db.ingest_memory(
-            "用户决定在 edege-memory 项目中使用 Neo4j 做 Agent 长期记忆原型，"
+            "用户决定在 edge-memory 项目中使用 Neo4j 做 Agent 长期记忆原型，"
             "目标是验证动态 MemoryEdge，约束是固定有限概念节点并把实体放到 MentionIndex。",
             source="test-retrieve-primary",
             importance=0.9,

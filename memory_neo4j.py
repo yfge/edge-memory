@@ -696,7 +696,7 @@ def demo() -> None:
     try:
         db.clear_demo()
         samples = [
-            "用户要求 edege-memory 使用 Neo4j 实现 Agent 长期记忆原型，目标是验证来源化固定概念锚点和动态记忆边。",
+            "用户要求 edge-memory 使用 Neo4j 实现 Agent 长期记忆原型，目标是验证来源化固定概念锚点和动态记忆边。",
             "固定 ConceptNode 采用双层目录：Layer 0 是 80 个来源化思维原语，Layer 1 是 2300 个操作性检索坐标，二者共同组成 2380 个固定语义锚点。",
             "固定节点不是旧的 Domain/Facet/Scope 笛卡尔积，也不是运行时新增实体；每个节点都有 tradition、source_ref、cognitive_role、include_when、exclude_when 和 negative_examples。",
             "运行时输入一段会话，只能创建 MemoryEdge 和 LINKS_TO 关系，不能因为 Alice、ProjectPhoenix 或 billing_flow.py 新增概念节点。",

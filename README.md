@@ -1,8 +1,8 @@
-# edege-memory
+# edge-memory
 
 English | [中文](README.zh-CN.md)
 
-`edege-memory` is a research prototype for agent long-term memory. Neo4j is the
+`edge-memory` is a research prototype for agent long-term memory. Neo4j is the
 storage backend, not the contribution. The hypothesis is:
 
 > A long-term agent memory system can use a fixed, finite, source-grounded
@@ -15,6 +15,28 @@ The design does not reject entity graphs. It rejects making entity nodes the
 main unbounded memory structure. People, projects, files, tools, and vendors
 stay in `MentionIndex` / entity mentions; fixed `ConceptNode` records remain
 semantic coordinates.
+
+Positioning: Edge Memory explores whether a fixed, source-grounded semantic
+catalog can improve interpretability and reranking for agent long-term memory,
+while dynamic entity/event/time indexes handle primary recall.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Q["User Query"] --> R1["BM25 / Token Recall"]
+    Q --> R2["EntityMention Recall"]
+    Q --> R3["TimeIndex Recall"]
+    Q --> R4["EventIndex Recall"]
+    R1 --> C["Candidate MemoryEdges"]
+    R2 --> C
+    R3 --> C
+    R4 --> C
+    C --> A["Fixed Concept Anchors"]
+    A --> S["Convergence Rerank + Explanation"]
+    S --> E["Evidence Pack"]
+    E --> L["LLM Reader / Answer"]
+```
 
 ## Project Idea
 
@@ -102,13 +124,13 @@ for larger runs:
 .venv/bin/python scripts/public_benchmark_adapter.py \
   --benchmark locomo \
   --data-path tests/fixtures/locomo_public_mini.json \
-  --output-json /tmp/edege-locomo-public-fixture.json
+  --output-json /tmp/edge-locomo-public-fixture.json
 
 .venv/bin/python scripts/public_benchmark_adapter.py \
   --benchmark lme-v2 \
   --data-root tests/fixtures/lme_v2_public_mini \
   --tier small \
-  --output-json /tmp/edege-lme-v2-public-fixture.json
+  --output-json /tmp/edge-lme-v2-public-fixture.json
 ```
 
 These commands ingest fixture episodes into Neo4j and report evidence
