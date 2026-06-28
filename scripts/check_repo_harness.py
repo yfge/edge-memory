@@ -430,6 +430,7 @@ def check_public_benchmark_surface(root: Path, report: HarnessReport) -> None:
             has_synthetic_anchor_tokens,
             load_locomo_cases,
             load_longmemeval_v2_cases,
+            load_qmsum_cases,
         )
     except Exception as exc:
         report.errors.append(f"Failed to import public benchmark surface: {exc}")
@@ -437,16 +438,19 @@ def check_public_benchmark_surface(root: Path, report: HarnessReport) -> None:
 
     locomo_cases = load_locomo_cases(root / "tests/fixtures/locomo_public_mini.json")
     lme_v2_cases = load_longmemeval_v2_cases(root / "tests/fixtures/lme_v2_public_mini", tier="small")
+    qmsum_cases = load_qmsum_cases(root / "tests/fixtures/qmsum_public_mini.json")
     if not locomo_cases:
         report.errors.append("LoCoMo public fixture did not produce cases")
     if not lme_v2_cases:
         report.errors.append("LongMemEval-V2 public fixture did not produce cases")
-    for case in [*locomo_cases, *lme_v2_cases]:
+    if not qmsum_cases:
+        report.errors.append("QMSum public fixture did not produce cases")
+    for case in [*locomo_cases, *lme_v2_cases, *qmsum_cases]:
         if has_synthetic_anchor_tokens(case["query"]):
             report.errors.append(f"Public benchmark query contains synthetic anchor tokens: {case['case_id']}")
         if not case.get("episodes"):
             report.errors.append(f"Public benchmark case has no ingest episodes: {case['case_id']}")
-        if not case.get("evidence_sources"):
+        if case.get("ability") != "general_query" and not case.get("evidence_sources"):
             report.errors.append(f"Public benchmark case has no evidence sources: {case['case_id']}")
 
     for case in generate_paper_retrieval_cases(25):

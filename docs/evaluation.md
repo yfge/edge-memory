@@ -137,6 +137,8 @@ claims require real adapters and stronger baselines.
 - LoCoMo-style files: `sample.conversation[].dialogue[]` plus `sample.qa[]`.
 - LongMemEval-V2-style files: `questions.jsonl`, `trajectories.jsonl`, and
   `haystacks/lme_v2_<tier>.json`.
+- QMSum-style files: `meeting_transcripts[]`, `general_query_list[]`, and
+  `specific_query_list[].relevant_text_span`.
 
 The adapter normalizes each public question into:
 
@@ -168,6 +170,10 @@ python3 scripts/public_benchmark_adapter.py \
   --benchmark lme-v2 \
   --data-root tests/fixtures/lme_v2_public_mini \
   --tier small
+
+python3 scripts/public_benchmark_adapter.py \
+  --benchmark qmsum \
+  --data-path tests/fixtures/qmsum_public_mini.json
 ```
 
 Conclusion: public-schema ingestion and fixture-level LLM reader scoring are

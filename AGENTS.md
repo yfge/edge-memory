@@ -31,7 +31,7 @@ Run the smallest check that matches the change:
 - Benchmark changes: `docker compose up -d` then `.venv/bin/python scripts/evaluate_memory.py --suite smoke`.
 - Research-grade benchmark changes: `docker compose up -d` then `.venv/bin/python scripts/evaluate_memory.py --suite paper`.
 - Public benchmark adapter changes: `docker compose up -d`, then run the
-  LoCoMo and LongMemEval-V2 fixture commands in `docs/validation.md`.
+  LoCoMo, LongMemEval-V2, and QMSum fixture commands in `docs/validation.md`.
 - Runtime retrieval behavior: `docker compose up -d` then `.venv/bin/python memory_neo4j.py`.
 - Neo4j integration tests: `docker compose up -d` then `.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v`.
 - Full LLM + Neo4j regression: `.venv/bin/python scripts/llm_full_chain_regression.py`.

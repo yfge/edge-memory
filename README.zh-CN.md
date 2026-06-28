@@ -53,7 +53,7 @@ flowchart TD
 
 ## 评测结果
 
-内部 synthetic suite 仍然通过，但真正重要的是完整 LoCoMo 结果。
+内部 synthetic suite 仍然通过，但真正重要的是公开 LoCoMo 和 QMSum 结果。
 
 | 评测 | cases | recall@1 | recall@5 | MRR | 结论 |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -61,6 +61,8 @@ flowchart TD
 | 完整 LoCoMo，固定概念汇合 | 1986 | `0.0242` | `0.0767` | `0.0414` | 公开召回失败 |
 | 完整 LoCoMo，token overlap baseline | 1986 | `0.2230` | `0.3900` | `0.2835` | 明显更强 |
 | 完整 LoCoMo，Jaccard baseline | 1986 | `0.0979` | `0.2195` | `0.1409` | 更强 |
+| QMSum test，固定概念汇合 | 281 | `0.1475` | `0.4385` | `0.2566` | 低于词面 baseline |
+| QMSum test，token overlap baseline | 281 | `0.3238` | `0.5574` | `0.4031` | 更强 |
 | LoCoMo fixture + LLM reader | 2 | `1.0` | `1.0` | `1.0` | answer accuracy `1.0` |
 | LongMemEval-V2 fixture + LLM reader | 2 | `0.5` | `0.5` | `0.5` | answer accuracy `0.5` |
 
@@ -72,6 +74,13 @@ flowchart TD
 - 写入后缓存 10580 条 memory edge/link 参与 ranking。
 
 结论：当前“纯固定概念汇合检索”不能作为主召回方法，已经明确输给简单词面 baseline。
+
+QMSum test 运行细节：
+
+- 数据源：官方 `Yale-LILY/QMSum` 的 `data/ALL/test`。
+- 载入 35 个 meeting，281 个 query case，其中 244 个带 `relevant_text_span`。
+- 写入 Neo4j 20701 个 transcript turn；episode splitting 后缓存 21719 条 memory edge。
+- 本机耗时：`14:20.68`。
 
 ## 快速开始
 
@@ -115,6 +124,11 @@ LongMemEval/LoCoMo 公开榜单结论。见 `docs/research_report.md`。
   --data-root tests/fixtures/lme_v2_public_mini \
   --tier small \
   --output-json /tmp/edge-lme-v2-public-fixture.json
+
+.venv/bin/python scripts/public_benchmark_adapter.py \
+  --benchmark qmsum \
+  --data-path tests/fixtures/qmsum_public_mini.json \
+  --output-json /tmp/edge-qmsum-public-fixture.json
 ```
 
 这些命令会把 fixture episodes 写入 Neo4j，并输出 evidence recall@1、

@@ -1,0 +1,30 @@
+{
+  "meeting_id": "qmsum-mini-1",
+  "meeting_transcripts": [
+    {
+      "speaker": "Chair",
+      "content": "We need to decide whether the release should include the dashboard migration today."
+    },
+    {
+      "speaker": "Alice",
+      "content": "The migration can ship today, but the rollback script must stay ready until the smoke test passes."
+    },
+    {
+      "speaker": "Ben",
+      "content": "I will run the Neo4j memory smoke test and report the result before deployment."
+    }
+  ],
+  "general_query_list": [
+    {
+      "query": "Summarize the whole meeting.",
+      "answer": "The team discussed shipping the dashboard migration, keeping rollback ready, and running a Neo4j memory smoke test before deployment."
+    }
+  ],
+  "specific_query_list": [
+    {
+      "query": "What condition did Alice attach to shipping the dashboard migration?",
+      "answer": "Alice said the rollback script must stay ready until the smoke test passes.",
+      "relevant_text_span": [["1", "1"]]
+    }
+  ]
+}

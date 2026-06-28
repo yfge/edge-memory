@@ -272,6 +272,96 @@ def normalize_evidence_sources_lme_v2(question_id: str, evidence: Any) -> list[s
     return sorted(dict.fromkeys(sources))
 
 
+def qmsum_source(meeting_id: str, turn_index: int) -> str:
+    return f"qmsum:{meeting_id}:turn-{turn_index}"
+
+
+def flatten_qmsum_transcript(meeting_id: str, sample: dict[str, Any]) -> list[dict[str, Any]]:
+    episodes: list[dict[str, Any]] = []
+    for turn_index, turn in enumerate(as_list(sample.get("meeting_transcripts"))):
+        if not isinstance(turn, dict):
+            continue
+        content = normalize_text(turn.get("content") or turn.get("text") or turn.get("utterance"))
+        if not content:
+            continue
+        speaker = normalize_text(turn.get("speaker") or turn.get("role"))
+        episodes.append(
+            {
+                "episode_id": f"turn-{turn_index}",
+                "source": qmsum_source(meeting_id, turn_index),
+                "text": f"{speaker}: {content}" if speaker else content,
+                "metadata": {"meeting_id": meeting_id, "turn_index": turn_index, "speaker": speaker},
+            }
+        )
+    return episodes
+
+
+def normalize_evidence_sources_qmsum(meeting_id: str, spans: Any, episode_count: int) -> list[str]:
+    sources: list[str] = []
+    for span in as_list(spans):
+        if not isinstance(span, (list, tuple)) or len(span) < 2:
+            continue
+        try:
+            start, end = int(span[0]), int(span[1])
+        except (TypeError, ValueError):
+            continue
+        if start > end:
+            start, end = end, start
+        for turn_index in range(max(0, start), min(episode_count - 1, end) + 1):
+            sources.append(qmsum_source(meeting_id, turn_index))
+    return sorted(dict.fromkeys(sources))
+
+
+def iter_qmsum_samples(path: Path) -> list[tuple[str, dict[str, Any]]]:
+    paths = sorted(path.rglob("*.json")) if path.is_dir() else [path]
+    samples: list[tuple[str, dict[str, Any]]] = []
+    for item in paths:
+        payload = read_json(item)
+        rows = payload if isinstance(payload, list) else [payload]
+        for index, sample in enumerate(rows, start=1):
+            if isinstance(sample, dict):
+                meeting_id = normalize_text(sample.get("meeting_id") or sample.get("id") or item.stem)
+                if len(rows) > 1:
+                    meeting_id = f"{meeting_id}-{index}"
+                samples.append((meeting_id, sample))
+    return samples
+
+
+def load_qmsum_cases(path: Path, max_cases: int | None = None) -> list[dict[str, Any]]:
+    cases: list[dict[str, Any]] = []
+    for meeting_id, sample in iter_qmsum_samples(path):
+        episodes = flatten_qmsum_transcript(meeting_id, sample)
+        for ability, rows in (
+            ("general_query", sample.get("general_query_list")),
+            ("specific_query", sample.get("specific_query_list")),
+        ):
+            for query_index, query_row in enumerate(as_list(rows), start=1):
+                if not isinstance(query_row, dict):
+                    continue
+                query = normalize_text(query_row.get("query"))
+                case_id = f"{meeting_id}::{ability}-{query_index}"
+                ensure_public_query(query, case_id)
+                cases.append(
+                    {
+                        "benchmark": "qmsum",
+                        "case_id": case_id,
+                        "query": query,
+                        "expected_answer": normalize_text(query_row.get("answer")),
+                        "ability": ability,
+                        "evidence_sources": normalize_evidence_sources_qmsum(
+                            meeting_id,
+                            query_row.get("relevant_text_span"),
+                            len(episodes),
+                        ),
+                        "episodes": episodes,
+                        "source_schema": "QMSum meeting_transcripts[] + general_query_list[] + specific_query_list[].relevant_text_span",
+                    }
+                )
+                if max_cases and len(cases) >= max_cases:
+                    return cases
+    return cases
+
+
 def load_longmemeval_v2_cases(data_root: Path, tier: str = "small", max_cases: int | None = None) -> list[dict[str, Any]]:
     questions_path = data_root / "questions.jsonl"
     trajectories_path = data_root / "trajectories.jsonl"
@@ -717,13 +807,17 @@ def load_cases_from_args(args: argparse.Namespace) -> list[dict[str, Any]]:
         if not args.data_root:
             raise SystemExit("--data-root is required for --benchmark lme-v2")
         return load_longmemeval_v2_cases(Path(args.data_root), tier=args.tier, max_cases=args.max_cases)
+    if args.benchmark == "qmsum":
+        if not args.data_path:
+            raise SystemExit("--data-path is required for --benchmark qmsum")
+        return load_qmsum_cases(Path(args.data_path), max_cases=args.max_cases)
     raise SystemExit(f"Unsupported benchmark: {args.benchmark}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmark", choices=("locomo", "lme-v2"), required=True)
-    parser.add_argument("--data-path", help="LoCoMo JSON path, e.g. data/locomo10.json.")
+    parser.add_argument("--benchmark", choices=("locomo", "lme-v2", "qmsum"), required=True)
+    parser.add_argument("--data-path", help="LoCoMo JSON path or QMSum JSON/directory path.")
     parser.add_argument("--data-root", help="LongMemEval-V2 data root containing questions.jsonl and trajectories.jsonl.")
     parser.add_argument("--tier", default="small", help="LongMemEval-V2 haystack tier, e.g. small or medium.")
     parser.add_argument("--max-cases", type=int, help="Limit cases for local regression.")

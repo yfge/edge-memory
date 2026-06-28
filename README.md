@@ -63,8 +63,8 @@ abstract to be the only recall mechanism for real long-term memory QA.
 
 ## Evaluation Results
 
-Internal synthetic suites still pass, but the public LoCoMo result is the
-important one.
+Internal synthetic suites still pass, but public LoCoMo and QMSum runs are the
+important ones.
 
 | Evaluation | Cases | recall@1 | recall@5 | MRR | Result |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -72,6 +72,8 @@ important one.
 | LoCoMo full, fixed-concept convergence | 1986 | `0.0242` | `0.0767` | `0.0414` | fails public recall |
 | LoCoMo full, token-overlap baseline | 1986 | `0.2230` | `0.3900` | `0.2835` | much stronger |
 | LoCoMo full, Jaccard baseline | 1986 | `0.0979` | `0.2195` | `0.1409` | stronger |
+| QMSum test, fixed-concept convergence | 281 | `0.1475` | `0.4385` | `0.2566` | below lexical baseline |
+| QMSum test, token-overlap baseline | 281 | `0.3238` | `0.5574` | `0.4031` | stronger |
 | LoCoMo fixture + LLM reader | 2 | `1.0` | `1.0` | `1.0` | answer accuracy `1.0` |
 | LongMemEval-V2 fixture + LLM reader | 2 | `0.5` | `0.5` | `0.5` | answer accuracy `0.5` |
 
@@ -84,6 +86,14 @@ Full LoCoMo run details:
 
 Conclusion: the current pure fixed-concept convergence retriever is a No-Go as
 the primary recall method. It loses badly to a simple lexical baseline.
+
+QMSum test run details:
+
+- Source: official `Yale-LILY/QMSum` `data/ALL/test`.
+- Loaded 35 meetings, 281 query cases, 244 labelled with `relevant_text_span`.
+- Ingested 20701 transcript turns into Neo4j; cached 21719 memory edges after
+  episode splitting.
+- Wall time on this machine: `14:20.68`.
 
 ## Quick Start
 
@@ -131,6 +141,11 @@ for larger runs:
   --data-root tests/fixtures/lme_v2_public_mini \
   --tier small \
   --output-json /tmp/edge-lme-v2-public-fixture.json
+
+.venv/bin/python scripts/public_benchmark_adapter.py \
+  --benchmark qmsum \
+  --data-path tests/fixtures/qmsum_public_mini.json \
+  --output-json /tmp/edge-qmsum-public-fixture.json
 ```
 
 These commands ingest fixture episodes into Neo4j and report evidence

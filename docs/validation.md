@@ -25,6 +25,7 @@ Use the lightest check that proves the touched surface.
 - `.venv/bin/python scripts/evaluate_memory.py --suite paper`
 - `.venv/bin/python scripts/public_benchmark_adapter.py --benchmark locomo --data-path tests/fixtures/locomo_public_mini.json`
 - `.venv/bin/python scripts/public_benchmark_adapter.py --benchmark lme-v2 --data-root tests/fixtures/lme_v2_public_mini --tier small`
+- `.venv/bin/python scripts/public_benchmark_adapter.py --benchmark qmsum --data-path tests/fixtures/qmsum_public_mini.json`
 - `.venv/bin/python scripts/public_benchmark_adapter.py --benchmark locomo --data-path tests/fixtures/locomo_public_mini.json --llm-reader`
 - `.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v`
 - `.venv/bin/python scripts/llm_full_chain_regression.py`

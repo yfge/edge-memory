@@ -9,6 +9,7 @@ from scripts.public_benchmark_adapter import (
     has_synthetic_anchor_tokens,
     load_locomo_cases,
     load_longmemeval_v2_cases,
+    load_qmsum_cases,
 )
 
 
@@ -43,6 +44,20 @@ class PublicBenchmarkAdapterTests(unittest.TestCase):
         self.assertEqual(first["ability"], "gotcha")
         self.assertEqual(first["evidence_sources"], ["longmemeval-v2:lmev2-mini-q1:traj-ap:turn-2"])
         self.assertEqual(len(first["episodes"]), 2)
+
+    def test_qmsum_fixture_normalizes_meeting_queries_and_spans(self) -> None:
+        cases = load_qmsum_cases(FIXTURES / "qmsum_public_mini.json")
+
+        self.assertEqual(len(cases), 2)
+        general, specific = cases
+        self.assertEqual(general["benchmark"], "qmsum")
+        self.assertEqual(general["case_id"], "qmsum-mini-1::general_query-1")
+        self.assertEqual(general["query"], "Summarize the whole meeting.")
+        self.assertEqual(general["evidence_sources"], [])
+        self.assertEqual(specific["case_id"], "qmsum-mini-1::specific_query-1")
+        self.assertEqual(specific["ability"], "specific_query")
+        self.assertEqual(specific["evidence_sources"], ["qmsum:qmsum-mini-1:turn-1"])
+        self.assertIn("rollback script must stay ready", specific["episodes"][1]["text"])
 
     def test_public_metrics_report_evidence_recall_mrr_and_failures(self) -> None:
         cases = load_locomo_cases(FIXTURES / "locomo_public_mini.json")
