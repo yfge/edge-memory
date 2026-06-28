@@ -1,0 +1,2 @@
+{"trajectory_id":"traj-ap","messages":[{"message_id":"turn-1","role":"user","content":"The AP run failed after the clip timeline was edited."},{"message_id":"turn-2","role":"assistant","content":"Before AP validation, inspect the persisted timeline first; provider settings are not the first suspect."}]}
+{"trajectory_id":"traj-migration","messages":[{"message_id":"turn-1","role":"assistant","content":"Before scheduling the migration run, verify that the target workspace branch is clean enough for the scoped migration."}]}

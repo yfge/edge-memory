@@ -29,11 +29,11 @@ STANDARDS: dict[str, Standard] = {
     ),
     "STD-MEMORY-001": Standard(
         id="STD-MEMORY-001",
-        title="Fixed concept nodes stay finite and architecture-scoped",
+        title="Fixed concept nodes stay finite, layered, and source-grounded",
         owner_doc="docs/standards/STD-MEMORY-001.md",
         enforcement="python3 scripts/check_repo_harness.py",
-        evidence="concepts.fixed.json validation and Neo4j demo output",
-        repair_path="Move concrete entities to MentionIndex and keep concepts architecture-scoped.",
+        evidence="concepts.fixed.json layered catalog validation, paper benchmark output, and Neo4j demo output",
+        repair_path="Move concrete entities to MentionIndex and keep fixed concepts layered source-grounded semantic coordinates.",
         revision_trigger="Update when the memory model or taxonomy format changes.",
     ),
     "STD-VALIDATION-001": Standard(

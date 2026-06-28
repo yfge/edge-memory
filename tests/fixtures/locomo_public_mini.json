@@ -1,0 +1,48 @@
+[
+  {
+    "sample_id": "locomo-mini-1",
+    "conversation": [
+      {
+        "session_id": "s1",
+        "date_time": "2024-02-01T09:00:00",
+        "dialogue": [
+          {
+            "speaker": "Alice",
+            "dia_id": "d1",
+            "text": "Alice decided to keep rollback.sh ready before touching the deployment plan."
+          },
+          {
+            "speaker": "Assistant",
+            "dia_id": "d2",
+            "text": "The assistant noted that the dashboard screenshot was only supporting context."
+          }
+        ]
+      },
+      {
+        "session_id": "s2",
+        "date_time": "2024-02-03T10:30:00",
+        "dialogue": [
+          {
+            "speaker": "Alice",
+            "dia_id": "d3",
+            "text": "Alice updated the deployment plan after confirming that rollback.sh was ready."
+          }
+        ]
+      }
+    ],
+    "qa": [
+      {
+        "question": "What did Alice decide before she updated the deployment plan?",
+        "answer": "Alice decided to keep the rollback script ready.",
+        "category": "temporal_reasoning",
+        "evidence": ["d1", "d3"]
+      },
+      {
+        "question": "Which screenshot was only supporting context?",
+        "answer": "The dashboard screenshot.",
+        "category": "information_extraction",
+        "evidence": ["d2"]
+      }
+    ]
+  }
+]

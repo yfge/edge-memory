@@ -5,26 +5,32 @@ on:
     paths:
       - "AGENTS.md"
       - "README.md"
+      - "README.zh-CN.md"
       - ".github/workflows/repo-harness.yml"
       - "concepts.fixed.json"
       - "docs/**"
+      - "eval/**"
       - "scripts/**"
       - "memory_neo4j.py"
       - "requirements.txt"
       - "docker-compose.yml"
+      - "tests/**"
   push:
     branches:
       - main
     paths:
       - "AGENTS.md"
       - "README.md"
+      - "README.zh-CN.md"
       - ".github/workflows/repo-harness.yml"
       - "concepts.fixed.json"
       - "docs/**"
+      - "eval/**"
       - "scripts/**"
       - "memory_neo4j.py"
       - "requirements.txt"
       - "docker-compose.yml"
+      - "tests/**"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +50,17 @@ jobs:
 
       - name: Run repo harness validation
         run: |
+          python3 -m pip install -r requirements.txt
+          docker compose up -d
           python3 scripts/check_repo_harness.py \
             --report-json artifacts/repo-harness.json \
             --junit-out artifacts/repo-harness.xml
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 scripts/evaluate_memory.py --suite smoke
+          python3 scripts/public_benchmark_adapter.py \
+            --benchmark locomo \
+            --data-path tests/fixtures/locomo_public_mini.json
+          python3 scripts/public_benchmark_adapter.py \
+            --benchmark lme-v2 \
+            --data-root tests/fixtures/lme_v2_public_mini \
+            --tier small

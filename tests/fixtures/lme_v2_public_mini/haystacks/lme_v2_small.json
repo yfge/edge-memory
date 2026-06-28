@@ -1,0 +1,10 @@
+[
+  {
+    "question_id": "lmev2-mini-q1",
+    "trajectory_ids": ["traj-ap"]
+  },
+  {
+    "question_id": "lmev2-mini-q2",
+    "trajectory_ids": ["traj-migration"]
+  }
+]

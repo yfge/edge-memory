@@ -20,7 +20,7 @@ Every standard defines:
 ## Active Standards
 
 - `STD-HARNESS-001` - agent entrypoints and harness commands stay discoverable.
-- `STD-MEMORY-001` - fixed concept nodes stay finite and architecture-scoped.
+- `STD-MEMORY-001` - fixed concept nodes stay finite, layered, and source-grounded.
 - `STD-VALIDATION-001` - validation stays layered by change type.
 
 ## Runtime Entry Points

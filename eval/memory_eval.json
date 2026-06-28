@@ -1,0 +1,228 @@
+{
+  "version": 3,
+  "name": "sourced-fixed-concept-memory-eval",
+  "benchmark_basis": {
+    "memory_task_families": [
+      "information_extraction",
+      "multi_session_reasoning",
+      "temporal_reasoning",
+      "knowledge_update",
+      "abstention"
+    ],
+    "coverage_principles": [
+      "fixed finite layered source-grounded concept catalog",
+      "dynamic MemoryEdge growth",
+      "entity mention boundary",
+      "multi-concept convergence retrieval",
+      "bilingual and multitask long-context style coverage",
+      "synthetic configurable complexity"
+    ],
+    "source_notes": [
+      "LongMemEval motivates five long-term memory abilities.",
+      "LoCoMo motivates long-range conversational and temporal consistency.",
+      "LongBench motivates bilingual multitask benchmark design.",
+      "RULER motivates synthetic configurable stress tests beyond simple needle lookup.",
+      "Knowledge organization systems motivate a bridge between user information needs and indexed material.",
+      "Aristotle, Kant, Peirce, Ranganathan PMEST, Bloom/Anderson-Krathwohl, Toulmin, WordNet/Schema.org, scientific reasoning, and cognitive memory motivate Layer 0 thinking primitives.",
+      "MemGPT, GraphRAG, LoCoMo, LongMemEval-V2, and information retrieval baselines motivate Layer 1 operational memory/evaluation anchors."
+    ]
+  },
+  "paper_suite": {
+    "mapping_cases": 720,
+    "retrieval_cases": 60,
+    "thresholds": {
+      "concept_recall_at_5": 0.95,
+      "concept_mrr": 0.75,
+      "retrieval_top1_accuracy": 0.9
+    }
+  },
+  "catalog": {
+    "min_concepts": 2000,
+    "max_concepts": 5000,
+    "min_layer0_concepts": 80,
+    "max_layer0_concepts": 200,
+    "min_layer1_concepts": 800,
+    "max_layer1_concepts": 3000,
+    "min_cognitive_roles": 10,
+    "required_traditions": [
+      "aristotle_categories",
+      "kant_categories",
+      "peirce_categories",
+      "ranganathan_pmest",
+      "bloom_anderson_krathwohl",
+      "toulmin_argument",
+      "wordnet_schema",
+      "scientific_reasoning",
+      "cognitive_memory"
+    ],
+    "prohibited_concept_ids": [
+      "concept_anchored_memory",
+      "edge_concept_incidence",
+      "neo4j_hyperedge_modeling",
+      "family_support",
+      "alice",
+      "projectphoenix",
+      "billing_flow.py"
+    ]
+  },
+  "concept_match_cases": [
+    {
+      "id": "agent-memory-entity-boundary",
+      "text": "Agent 长期记忆把具体事件写成 Episodic Memory 和 MemoryEdge，把 general knowledge anchor 保留为 Semantic Memory，Alice、ProjectPhoenix 这类实体只是 Instance 并进入 MentionIndex。",
+      "expected_concepts_any": [
+        "memory_episodic",
+        "memory_semantic",
+        "wordnet_instance"
+      ],
+      "expected_traditions_any": [
+        "cognitive_memory",
+        "wordnet_schema"
+      ],
+      "expected_roles_any": [
+        "memory_type",
+        "entity_boundary"
+      ],
+      "expected_levels_any": [
+        "applied",
+        "organizational",
+        "operational"
+      ]
+    },
+    {
+      "id": "readme-validation-evidence",
+      "text": "README 默认英文，同时提供中文 README；验证命令必须给出 Evidence、Replication 和 Procedural Knowledge，避免只写口头结论。",
+      "expected_concepts_any": [
+        "science_evidence",
+        "science_replication",
+        "knowledge_procedural"
+      ],
+      "expected_traditions_any": [
+        "scientific_reasoning",
+        "bloom_anderson_krathwohl"
+      ],
+      "expected_roles_any": [
+        "evidence_reasoning",
+        "validation_reasoning",
+        "knowledge_type"
+      ],
+      "expected_levels_any": [
+        "applied",
+        "operational"
+      ]
+    },
+    {
+      "id": "ci-docker-regression",
+      "text": "CI 需要安装 requirements，启动 docker compose，然后运行 harness 和 Neo4j unittest；这是 Experiment、Action 和 Procedural Knowledge 的组合。",
+      "expected_concepts_any": [
+        "science_experiment",
+        "aristotle_action",
+        "knowledge_procedural"
+      ],
+      "expected_traditions_any": [
+        "scientific_reasoning",
+        "aristotle_categories",
+        "bloom_anderson_krathwohl"
+      ],
+      "expected_roles_any": [
+        "scientific_reasoning",
+        "action_modeling",
+        "knowledge_type"
+      ],
+      "expected_levels_any": [
+        "foundational",
+        "applied",
+        "operational"
+      ]
+    },
+    {
+      "id": "secret-handling-policy",
+      "text": "可以从 ai-shifu 的 .env 读取 LLM API key 进行全链路回归，但 Limitation 和 Necessity 是禁止打印、写入或提交密钥；Uncertainty 要记录为风险。",
+      "expected_concepts_any": [
+        "kant_limitation",
+        "kant_necessity",
+        "science_uncertainty"
+      ],
+      "expected_traditions_any": [
+        "kant_categories",
+        "scientific_reasoning"
+      ],
+      "expected_roles_any": [
+        "constraint_reasoning",
+        "modal_reasoning",
+        "uncertainty_reasoning"
+      ],
+      "expected_levels_any": [
+        "formal",
+        "applied",
+        "operational"
+      ]
+    },
+    {
+      "id": "production-incident-state",
+      "text": "线上服务出现回归失败，需要查询当前 State、Evidence、Causal Explanation 和 Rebuttal，判断回滚方案是否成立。",
+      "expected_concepts_any": [
+        "aristotle_state",
+        "science_evidence",
+        "science_causal_explanation",
+        "argument_rebuttal"
+      ],
+      "expected_traditions_any": [
+        "aristotle_categories",
+        "scientific_reasoning",
+        "toulmin_argument"
+      ],
+      "expected_roles_any": [
+        "state_tracking",
+        "evidence_reasoning",
+        "causal_reasoning",
+        "argumentation"
+      ],
+      "expected_levels_any": [
+        "foundational",
+        "applied",
+        "operational"
+      ]
+    }
+  ],
+  "mention_cases": [
+    {
+      "id": "entities-stay-mentions",
+      "text": "Alice 在 ProjectPhoenix 里提到 Neo4j、Graphiti 和 billing_flow.py。",
+      "expected_mentions": [
+        "neo4j",
+        "graphiti",
+        "billing_flow.py"
+      ],
+      "must_not_be_concepts": [
+        "alice",
+        "projectphoenix",
+        "billing_flow.py"
+      ]
+    }
+  ],
+  "retrieval_cases": [
+    {
+      "id": "multi-concept-convergence",
+      "query": "Which memory says the prototype combines Episodic Memory, Semantic Memory, Instance, and Evidence so concrete entities stay in MentionIndex?",
+      "expected_top_source": "eval-retrieve-primary",
+      "min_hit_count": 2,
+      "memories": [
+        {
+          "source": "eval-retrieve-primary",
+          "importance": 0.9,
+          "text": "用户决定在 edege-memory 项目中使用 Neo4j 做 Agent 长期记忆原型。目标 MemoryEdge 同时锚定 Episodic Memory、Semantic Memory、Instance 和 Evidence：具体实体进入 MentionIndex，固定概念节点只作为来源化语义坐标。"
+        },
+        {
+          "source": "eval-retrieve-readme",
+          "importance": 0.5,
+          "text": "用户偏好 README 默认英文，同时提供中文 README，并希望文档列出验证命令。"
+        },
+        {
+          "source": "eval-retrieve-ci",
+          "importance": 0.5,
+          "text": "CI 工作流需要安装 requirements，启动 docker compose，再执行 harness 和 unittest。"
+        }
+      ]
+    }
+  ]
+}
